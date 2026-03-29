@@ -1,0 +1,129 @@
+=====================================================================
+  PESETAS CURRENCY MOD v1.0.0
+  para Retro Rewind: Video Store Simulator
+  Cambia la moneda del juego de Dolares ($) a Pesetas (Pts)
+  -----------------------------------------------------------
+  Autor:    ShiryuL
+  Marca:    DelfinApp
+  Fuente:   Cyberfall
+  Color:    Dorado (#d49a26 / #ffd700)
+  Web:      delfin.trading
+=====================================================================
+
+REQUISITOS
+----------
+- Retro Rewind: Video Store Simulator (Steam)
+- UE4SS (Unreal Engine Scripting System)
+  Descargar de: https://github.com/UE4SS-RE/RE-UE4SS/releases
+
+
+PASO 1: INSTALAR UE4SS
+-----------------------
+1. Ve a https://github.com/UE4SS-RE/RE-UE4SS/releases
+2. Descarga la ultima version (el archivo .zip)
+3. Localiza la carpeta de instalacion del juego en Steam:
+   - Abre Steam > Biblioteca > Click derecho en "Retro Rewind" >
+     Propiedades > Archivos Instalados > Examinar
+   - Normalmente esta en:
+     C:\Program Files (x86)\Steam\steamapps\common\Retro Rewind\
+4. Dentro de la carpeta del juego, busca la carpeta que contiene
+   el ejecutable del juego (.exe). Normalmente es algo como:
+     RetroRewind\Binaries\Win64\
+5. Extrae TODO el contenido del .zip de UE4SS en esa carpeta
+   (donde esta el .exe del juego)
+6. Verifica que estos archivos existan junto al .exe:
+   - UE4SS.dll
+   - UE4SS-settings.ini
+   - Mods\ (carpeta)
+
+
+PASO 2: INSTALAR EL MOD DE PESETAS
+------------------------------------
+1. Copia la carpeta "PesetasCurrency" que esta dentro de
+   PesetasMod\Mods\ de este proyecto
+2. Pegala dentro de la carpeta Mods\ de UE4SS
+   (la que creaste en el paso anterior junto al .exe)
+
+   Resultado final:
+   RetroRewind\Binaries\Win64\Mods\PesetasCurrency\enabled.txt
+   RetroRewind\Binaries\Win64\Mods\PesetasCurrency\Scripts\main.lua
+
+
+PASO 3: CONFIGURAR UE4SS
+--------------------------
+1. Abre UE4SS-settings.ini con un editor de texto
+2. Asegurate de que estas lineas esten configuradas asi:
+   bEnableModLoading = true
+   bEnableLuaMods = true
+3. Guarda el archivo
+
+
+PASO 4: EJECUTAR
+-----------------
+1. Inicia el juego normalmente desde Steam
+2. UE4SS se cargara automaticamente y ejecutara el mod
+3. Veras en la consola de UE4SS el mensaje:
+   "[PesetasCurrency] Mod cargado correctamente!"
+4. Los precios en el juego deberian mostrarse en Pesetas
+
+
+PERSONALIZACION
+-----------------
+Puedes editar el archivo Scripts\main.lua para cambiar:
+- CURRENCY_CONFIG.exchange_rate : Tasa de cambio USD a Pts
+  (por defecto 166.386, la tasa historica de 1993)
+- CURRENCY_CONFIG.symbol : El simbolo mostrado ("Pts")
+- CURRENCY_CONFIG.symbol_after : true = "1.250 Pts", false = "Pts 1.250"
+- CURRENCY_CONFIG.thousands_sep : Separador de miles (".")
+
+
+SOLUCION DE PROBLEMAS
+-----------------------
+- Si el mod no carga, verifica que enabled.txt existe en la
+  carpeta PesetasCurrency
+- Si UE4SS no funciona, prueba la version "xinput" en vez de
+  la version "proxy" (hay dos variantes en las releases)
+- Abre la consola de UE4SS (normalmente con F10) para ver
+  mensajes de error
+- Si los precios no cambian, es posible que el juego use un
+  sistema de UI diferente. En ese caso, abre un issue en la
+  comunidad de modding para pedir ayuda
+
+
+NOTAS
+------
+- Este es un mod VISUAL solamente. Cambia como se muestran
+  los precios, no la economia del juego
+- El juego es single-player, no hay riesgo de ban
+- Tasa de cambio usada: 1 USD = 166,386 Pesetas
+  (tasa real del 28 de febrero de 1993, epoca del juego)
+
+
+METODO ALTERNATIVO (sin UE4SS)
+-------------------------------
+Si prefieres un metodo mas sencillo basado en reemplazo de
+archivos del juego (como hacen otros mods de la comunidad):
+
+1. Localiza la carpeta del juego en Steam:
+   \steamapps\common\RetroRewind\RetroRewind\Content\
+
+2. Los mods de video se instalan asi:
+   - Carpeta Movies\VHS\Public  -> archivo: RR_Channel_Public.mp4
+   - Carpeta Movies\VHS\Police  -> archivo: RR_Channel_Police.mp4
+   - Carpeta Movies\VHS\Scifi   -> archivo: RR_Channel_Scifi.mp4
+   Solo renombra tu archivo .mp4 al nombre correspondiente.
+
+3. Para mods .pak (como el Real Movies Mod):
+   - Crea carpeta: Content\Paks\~mods\
+   - Coloca el archivo .pak dentro
+
+4. El mod de Pesetas requiere UE4SS porque modifica texto
+   de la UI en tiempo real (no es un simple reemplazo de archivo).
+
+
+CREDITOS
+---------
+Mod creado por ShiryuL para DelfinApp
+Logo y marca: delfinLogoMarca.png (incluido)
+Fuente de marca: Cyberfall.otf (incluida)
+=====================================================================
